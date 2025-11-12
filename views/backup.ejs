@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backup Data</title>
+  <link rel="stylesheet" href="/css/index.css">
+  <link rel="stylesheet" href="/css/sidebar.css">
+  <link rel="stylesheet" href="/css/backup.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+
+  <style>
+   
+
+    h1 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 0.75rem;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      font-size: 0.75rem; /* Set font size for buttons */
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #2980b9;
+    }
+
+    .btn-primary {
+      background-color: #2ecc71;
+    }
+
+    .btn-primary:hover {
+      background-color: #27ae60;
+    }
+
+    .btn-danger {
+      background-color: #e74c3c;
+    }
+
+    .btn-danger:hover {
+      background-color: #c0392b;
+    }
+
+    /* Progress bar */
+    .progress-container {
+      width: 100%;
+      background-color: #ddd;
+      height: 10px;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 10px;
+      background-color: #2ecc71;
+      border-radius: 5px;
+    }
+
+    .status-text {
+      margin-top: 10px;
+      font-size: 0.75rem; /* Set font size for status text */
+      font-weight: bold;
+    }
+
+    .last-backup-info {
+      margin-top: 20px;
+      font-size: 0.75rem; /* Set font size for last backup info */
+      color: #7f8c8d;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: 15% auto;
+      padding: 20px;
+      border-radius: 8px;
+      width: 50%;
+    }
+
+    .close {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #999;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="sidebar"><%- include('partials/sidebar') %></div>
+    <div class="main-content">
+      <h1>Backup Data</h1>
+      <p>Gunakan tombol di bawah untuk memulai proses backup data.</p>
+      
+      <!-- Button and Progress Bar -->
+      <form id="backupForm">
+        <button type="submit" class="btn btn-primary">Backup Sekarang</button>
+      </form>
+      
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="status-text" id="statusText">Status: Menunggu untuk melakukan backup...</div>
+
+      <div class="last-backup-info" id="lastBackup">
+        <!-- Tanggal dan waktu terakhir backup akan ditampilkan di sini -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirm Cancel -->
+  <div id="modalCancel" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="document.getElementById('modalCancel').style.display='none'">&times;</span>
+      <h2>Batalkan Proses Backup?</h2>
+      <p>Apakah Anda yakin ingin membatalkan proses backup?</p>
+      <button class="btn btn-danger" onclick="cancelBackup()">Ya, Batalkan</button>
+      <button class="btn" onclick="document.getElementById('modalCancel').style.display='none'">Tidak</button>
+    </div>
+  </div>
+  
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    $('#backupForm').submit(function(event) {
+      event.preventDefault();  // Prevent default form submission
+
+      // Start progress bar
+      let progress = 0;
+      const progressBar = $('#progressBar');
+      const statusText = $('#statusText');
+      
+      // Simulating the backup process (replace with your backend AJAX logic)
+      progressBar.width(progress + '%');
+      statusText.text('Status: Proses backup sedang berjalan...');
+      
+      const interval = setInterval(() => {
+        progress += 10;
+        progressBar.width(progress + '%');
+
+        if (progress >= 100) {
+          clearInterval(interval);
+          statusText.text('Status: Backup selesai!');
+          alert('Backup berhasil dan berhasil diupload ke Dropbox!');
+        }
+      }, 500);
+
+      // AJAX request to backup
+      $.ajax({
+        url: '/backup',
+        type: 'POST',
+        success: function(response) {
+          // Handle response
+          if (response.status === 'success') {
+            alert('Backup berhasil!');
+            // Update the last backup info
+            const now = new Date();
+            $('#lastBackup').text(`Last Backup: ${now.toLocaleString()}`);
+          } else {
+            alert('Terjadi kesalahan saat melakukan backup: ' + response.message);
+          }
+        },
+        error: function(xhr, status, error) {
+          alert('Terjadi kesalahan dalam permintaan: ' + error);
+        }
+      });
+    });
+
+    function cancelBackup() {
+      // Logic to cancel backup (e.g., stop the process)
+      alert('Backup dibatalkan.');
+      document.getElementById('modalCancel').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

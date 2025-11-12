@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar Peminjam</title>
+  <link rel="stylesheet" href="/css/body.css">
+  <link rel="stylesheet" href="/css/sidebar.css">
+  <link rel="stylesheet" href="/css/daftarbarang.css">
+  <link rel="stylesheet" href="/css/daftarpeminjam.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+
+  <style>
+    /* Modal styling */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 8px;
+      width: 50%;
+    }
+
+    .close {
+      float: right;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="sidebar"><%- include('partials/sidebar') %></div>
+
+    <div class="main-content">
+      <div class="atas-tabel">
+        <h2>Daftar Peminjam</h2>
+        <div style="display: flex; gap: 10px;">
+          <form action="/daftarpeminjam" method="GET">
+            <select name="status" onchange="this.form.submit()">
+              <option value="">Semua Status</option>
+              <option value="dipinjam" <%= selectedStatus === 'dipinjam' ? 'selected' : '' %>>Dipinjam</option>
+              <option value="dikembalikan" <%= selectedStatus === 'dikembalikan' ? 'selected' : '' %>>Dikembalikan</option>
+            </select>
+          </form>
+          <button class="btn-tambah-barang" onclick="openModal()">+ Tambah Peminjaman</button>
+        </div>
+      </div>
+      
+      <!-- Modal -->
+      <div id="modalPeminjaman" class="modal">
+        <div class="modal-content">
+          <span class="close" onclick="closeModal()">&times;</span>
+          <h3>Form Peminjaman</h3>
+          <form action="/daftarpeminjam" method="POST">
+            <label for="id_barang">Pilih Barang:</label>
+            <select id="id_barang" name="id_barang" required>
+              <% barangList.forEach(function(barang) { %>
+                <option value="<%= barang.id_barang %>"><%= barang.nama_barang %> (Tersedia: <%= barang.jumlah %>)</option>
+              <% }); %>
+            </select>
+      
+            <label for="nama_peminjam">Nama Peminjam:</label>
+            <input type="text" id="nama_peminjam" name="nama_peminjam" required>
+      
+            <label for="tanggal_pinjam">Tanggal Pinjam:</label>
+            <input type="date" id="tanggal_pinjam" name="tanggal_pinjam" required>
+      
+            <label for="tanggal_kembali">Tanggal Kembali:</label>
+            <input type="date" id="tanggal_kembali" name="tanggal_kembali" required>
+
+            <label for="status">Status:</label>
+            <select id="status" name="status" required>
+              <option value="dipinjam" selected>Dipinjam</option>
+            </select>
+      
+            <button type="submit" class="btn-simpan">Simpan</button>
+          </form>
+        </div>
+      </div>      
+
+      <!-- Tabel Daftar Peminjam -->
+      <table border="1" cellpadding="10">
+        <thead>
+          <tr>
+            <th>ID Peminjaman</th>
+            <th>Nama Peminjam</th>
+            <th>Nama Barang</th>
+            <th>Tanggal Pinjam</th>
+            <th>Tanggal Kembali</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% daftarPeminjam.forEach(function(peminjam) { %>
+            <tr>
+              <td><%= peminjam.id_peminjaman %></td>
+              <td><%= peminjam.nama_peminjam %></td>
+              <td><%= peminjam.nama_barang %></td>
+              <td><%= peminjam.tanggal_pinjam.toISOString().split('T')[0] %></td>
+              <td><%= peminjam.tanggal_kembali.toISOString().split('T')[0] %></td>
+              <td><%= peminjam.status %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+
+      <!-- Tampilkan Modal jika status berhasil -->
+    </div>
+  </div>
+
+  <div id="modalSuccess" class="modal">
+  <div class="popup-alert" style="text-align: center;">
+    <h3 style="margin-top: 10px;">Peminjaman berhasil ditambahkan!</h3>
+  </div>
+</div>
+
+<div id="modalOutOfStock" class="modal">
+  <div class="popup-alert" style="text-align: center;">
+    <h3 style="margin-top: 10px;">Stok barang habis. Tidak bisa dipinjam!</h3>
+  </div>
+</div>
+  <script>
+
+    const popupOverlay = document.getElementById("popupOverlay");
+  function openModal() {
+    document.getElementById('modalPeminjaman').style.display = 'block';
+  }
+
+  function showOutOfStockModal() {
+  document.getElementById('modalOutOfStock').style.display = 'block';
+}
+
+  function closeModal() {
+    document.getElementById('modalPeminjaman').style.display = 'none';
+  }
+
+  function showSuccessModal() {
+  document.getElementById('modalSuccess').style.display = 'block';
+}
+
+function closeSuccessModal() {
+  document.getElementById('modalSuccess').style.display = 'none';
+}
+
+
+  // Tutup modal saat klik di luar
+  window.onclick = function(event) {
+    const modal = document.getElementById('modalPeminjaman');
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  }
+
+  // ✅ Tambahkan script alert berdasarkan query param
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('status') === 'success') {
+    alert('Peminjaman berhasil ditambahkan!');
+  }
+
+  window.onclick = function(event) {
+  const modalPeminjaman = document.getElementById('modalPeminjaman');
+  const modalSuccess = document.getElementById('modalSuccess');
+  const modalOutOfStock = document.getElementById('modalOutOfStock');
+
+  if (event.target === modalPeminjaman) {
+    modalPeminjaman.style.display = "none";
+  }
+
+  if (event.target === modalSuccess) {
+    modalSuccess.style.display = "none";
+  }
+
+  if (event.target === modalOutOfStock) {
+    modalOutOfStock.style.display = "none";
+  }
+}
+
+</script>
+
+<% if (status === 'success') { %>
+  <script>showSuccessModal();</script>
+<% } else if (status === 'outofstock') { %>
+  <script>showOutOfStockModal();</script>
+<% } %>
+
+
+
+
+</body>
+</html>

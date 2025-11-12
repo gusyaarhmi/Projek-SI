@@ -1,0 +1,65 @@
+.atas-tabel select {
+  border: none;
+  font-size: 0.6rem;
+  padding: 8px 16px;
+  background-color: transparent;
+}
+
+.atas-tabel option {
+  border: none;
+  font-size: 0.6rem;
+}
+
+.atas-tabel h2 {
+  font-size: 0.8rem;
+}
+
+.modal {
+  display: none;
+  /* Show it with JS */
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  /* overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.popup-alert {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ffffff;
+  color: #333;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.6rem;
+  font-weight: 500;
+  pointer-events: auto;
+  animation: fadeout 3s forwards;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 400px;
+}
+
+@keyframes fadeout {
+  0% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    display: none;
+  }
+}

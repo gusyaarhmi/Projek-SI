@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Barang</title>
+  <link rel="stylesheet" href="/css/sidebar.css">
+  <link rel="stylesheet" href="/css/editbarang.css">
+  <link rel="stylesheet" href="/css/body.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrapper">
+    <div class="sidebar"><%- include('partials/sidebar') %></div>
+
+    <div class="main-content">
+      <div style="font-size: 0.6rem; margin-bottom: 16px;">
+        <a href="/daftarbarang" style="color: #165BAA; text-decoration: none; font-weight: 600;">
+          Manajemen Barang
+        </a>
+        <span style="color: #555;"> / Edit Barang</span>
+      </div>
+
+      <form action="/daftarbarang/edit/<%= barang.id_barang %>" method="POST" class="card">
+        <label for="nama_barang">Nama Barang:</label>
+        <input type="text" name="nama_barang" id="nama_barang" value="<%= barang.nama_barang %>" required>
+
+        <label for="jumlah">Jumlah:</label>
+        <input type="number" name="jumlah" id="jumlah" value="<%= barang.jumlah %>" required>
+
+        <label for="kondisi">Kondisi:</label>
+        <select name="kondisi" id="kondisi" required>
+          <option value="Baik" <%= barang.kondisi === 'Baik' ? 'selected' : '' %>>Baik</option>
+          <option value="Rusak Ringan" <%= barang.kondisi === 'Rusak Ringan' ? 'selected' : '' %>>Rusak Ringan</option>
+          <option value="Rusak Berat" <%= barang.kondisi === 'Rusak Berat' ? 'selected' : '' %>>Rusak Berat</option>
+        </select>
+
+        <label for="jadwal_pemeliharaan">Jadwal Pemeliharaan:</label>
+        <input type="date" name="jadwal_pemeliharaan" id="jadwal_pemeliharaan" value="<%= barang.jadwal_pemeliharaan.toISOString().slice(0, 10) %>">
+
+        <button type="submit" class="btn-simpan">Simpan Perubahan</button>
+      </form>
+    </div>
+  </div>
+  <% if (error) { %>
+  <div id="popupOverlay" class="popup-overlay">
+    <div id="popupError" class="popup-error">
+      Semua data harus diisi!
+    </div>
+  </div>
+<% } %>
+</body>
+</html>

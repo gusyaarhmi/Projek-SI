@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laporan</title>
+  <link rel="stylesheet" href="/css/laporan.css" />
+  <link rel="stylesheet" href="/css/sidebar.css" />
+  <link rel="stylesheet" href="/css/body.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    .laporan-section {
+      display: flex;
+      max-width: 100%;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .laporan-preview {
+      flex: 1;
+      background-color: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      height: fit-content;
+      font-size: 0.7rem;
+      width: 400px;
+    }
+
+    .laporan-preview h2 {
+      font-size: 0.8rem;
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+
+    .laporan-preview p {
+      margin: 5px 0;
+    }
+
+    .laporan-filter {
+      width: 200px;
+      background-color: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      font-size: 0.7rem;
+      height: fit-content;
+    }
+
+    .laporan-filter h2 {
+      font-size: 0.8rem;
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+
+    .laporan-filter label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.6rem;
+    }
+
+    .laporan-filter select {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 50px;
+      border: 1px solid #ccc;
+      font-size: 0.6rem;
+      margin-bottom: 10px;
+    }
+
+    .laporan-filter button {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 50px;
+      border: none;
+      background-color: #165BAA;
+      color: white;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .laporan-filter button:hover {
+      background-color: #0d3f80;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .laporan-section {
+        flex-direction: column;
+      }
+
+      .laporan-filter {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Sidebar -->
+    <div class="sidebar"><%- include('partials/sidebar') %></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <h1>Laporan Kondisi Barang</h1>
+
+      <div class="laporan-section">
+        <!-- Preview Laporan -->
+        <div class="laporan-preview" style="font-family: 'Arial'; line-height: 1.6;">
+          <!-- KOP SURAT -->
+          <div style="text-align: center; border-bottom: 2px solid black; padding-bottom: 10px; margin-bottom: 10px;">
+            <h3 style="margin: 0;">SMK KESEHATAN HIDAYAH MEDIKA</h3>
+            <p style="margin: 0;">M6MC+6R4, Jl. Mayor Elang Subandar, Nagarasari, Kec. Cipedes, Kab. Tasikmalaya, Jawa Barat 46132</p>
+            <p style="margin: 0;">Website: www.smakhimed.sch.id | Email: info@smkhimedh.sch.id</p>
+          </div>
+
+          <!-- NOMOR DAN LAMPIRAN -->
+          <p style="font-size: 0.75rem;">
+            Nomor: 421.5/___/SMAN-KHIMED/<%= tahun %><br />
+            Lampiran: 1 (satu) berkas<br />
+            Hal: Laporan Inventaris Barang Bulan <%= bulan %> Tahun <%= tahun %>
+          </p>
+
+          <!-- PENERIMA -->
+          <p>
+            Kepada Yth,<br />
+            Bapak/Ibu Kepala Sekolah<br />
+            SMK Kesehatan HIdayah Medika
+          </p>
+
+          <!-- PENDAHULUAN -->
+          <p>Dengan hormat,</p>
+          <p>
+            Berdasarkan Surat Tugas Kepala Sekolah No. 123/ SMK Kesehatan Hidayah Medika /<%= tahun %>, berikut kami sampaikan laporan kondisi barang
+            inventaris untuk keperluan evaluasi dan pengelolaan aset sekolah.
+          </p>
+
+          <!-- RINGKASAN -->
+          <h4>1. Rekapitulasi Kondisi Barang</h4>
+          <table border="1" cellspacing="0" cellpadding="6" style="width: 100%; border-collapse: collapse;">
+            <tr style="background-color: #eee;">
+              <th>Total Barang</th>
+              <th>Baik</th>
+              <th>Rusak Ringan</th>
+              <th>Rusak Berat</th>
+            </tr>
+            <tr>
+              <td><%= laporan.barang.total_barang || 0 %></td>
+              <td><%= laporan.barang.baik || 0 %></td>
+              <td><%= laporan.barang.rusak_ringan || 0 %></td>
+              <td><%= laporan.barang.rusak_berat || 0 %></td>
+            </tr>
+          </table>
+
+          <% if (laporan.barang.rusak_berat > 0) { %>
+          <p style="color: red; font-style: italic;">Catatan: Mohon segera ditindaklanjuti terkait barang dengan kondisi rusak berat.</p>
+          <% } %>
+
+          <!-- RINCIAN -->
+          <h4 style="margin-top: 20px;">2. Daftar Barang Berdasarkan Kondisi</h4>
+          <% const kondisiList = ['Baik', 'Rusak Ringan', 'Rusak Berat']; %>
+          <% for (let kondisi of kondisiList) { %>
+          <h5><%= kondisi %></h5>
+          <% const filtered = laporan.semuaBarang.filter(b => b.kondisi === kondisi); %>
+          <% if (filtered.length > 0) { %>
+          <table border="1" cellspacing="0" cellpadding="6" style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+            <tr style="background-color: #eee;">
+              <th>Nama Barang</th>
+              <th>Tanggal Masuk</th>
+            </tr>
+            <% filtered.forEach(b => { %>
+            <tr>
+              <td><%= b.nama_barang %></td>
+              <td><%= new Date(b.created_at).toLocaleDateString('id-ID') %></td>
+            </tr>
+            <% }) %>
+          </table>
+          <% } else { %>
+          <p><i>Tidak ada barang dalam kondisi <%= kondisi %></i></p>
+          <% } %>
+          <% } %>
+
+          <!-- PEMINJAMAN -->
+          <% if (laporan.peminjaman.length > 0) { %>
+          <h4 style="margin-top: 20px;">3. Riwayat Peminjaman</h4>
+          <table border="1" cellspacing="0" cellpadding="6" style="width: 100%; border-collapse: collapse;">
+            <tr style="background-color: #eee;">
+              <th>Nama Barang</th>
+              <th>Nama Peminjam</th>
+              <th>Tanggal Pinjam</th>
+            </tr>
+            <% laporan.peminjaman.forEach(p => { %>
+            <tr>
+              <td><%= p.nama_barang %></td>
+              <td><%= p.nama_peminjam %></td>
+              <td><%= new Date(p.tanggal_pinjam).toLocaleDateString('id-ID') %></td>
+            </tr>
+            <% }) %>
+          </table>
+          <% } %>
+
+          <!-- BARANG BARU -->
+          <% if (laporan.barangBaru.length > 0) { %>
+          <h4 style="margin-top: 20px;">4. Barang Baru Masuk</h4>
+          <ul>
+            <% laporan.barangBaru.forEach(b => { %>
+            <li><%= b.nama_barang %> - <%= new Date(b.created_at).toLocaleDateString('id-ID') %></li>
+            <% }) %>
+          </ul>
+          <% } %>
+
+          <!-- PENUTUP -->
+          <p style="margin-top: 20px;">
+            Demikian laporan ini disusun untuk digunakan sebagaimana mestinya. Terima kasih atas perhatian dan kerjasamanya.
+          </p>
+
+          <!-- TTD -->
+          <div style="margin-top: 50px;">
+            <p style="text-align: right;">Jakarta, <%= new Date().toLocaleDateString('id-ID') %></p>
+            <p style="text-align: right;">Petugas Inventaris</p>
+            <br /><br /><br />
+            <p style="text-align: right; text-decoration: underline;">____________________</p>
+            <p style="text-align: right;">NIP. ____________________</p>
+          </div>
+
+          <!-- KEPALA SEKOLAH -->
+          <div style="margin-top: 60px;">
+            <p>Mengetahui,</p>
+            <p>Kepala Sekolah</p>
+            <br /><br />
+            <p style="text-decoration: underline;">(Nama Kepala Sekolah)</p>
+            <p>NIP. 1965XXXXXXXXXXXX</p>
+          </div>
+
+          <!-- CETAK -->
+          <p style="text-align: right; font-size: 0.6rem; color: gray;">
+            Dicetak pada: <%= new Date().toLocaleString('id-ID') %>
+          </p>
+        </div>
+
+        <!-- Filter Bulan dan Tahun -->
+        <div class="laporan-filter">
+          <h2>Filter</h2>
+          <form method="GET" action="/laporan">
+            <label for="bulan">Bulan:</label>
+            <select name="bulan" id="bulan">
+              <% for (let i = 1; i <= 12; i++) { %>
+              <option value="<%= i %>" <%= i === bulan ? 'selected' : '' %>><%= i %></option>
+              <% } %>
+            </select>
+
+            <label for="tahun">Tahun:</label>
+            <select name="tahun">
+              <% tahunList.forEach((t) => { %>
+              <option value="<%= t %>" <%= t === tahun ? 'selected' : '' %>><%= t %></option>
+              <% }) %>
+            </select>
+
+            <button type="submit">Terapkan</button>
+          </form>
+        </div>
+        <form method="GET" action="/laporan/download" style="margin-top: 10px;">
+          <input type="hidden" name="bulan" value="<%= bulan %>" />
+          <input type="hidden" name="tahun" value="<%= tahun %>" />
+          <button
+            type="submit"
+            style="background-color: green; margin-top: 10px; padding: 6px 10px; border-radius: 50px; border: none; color: white; font-size: 0.7rem;"
+          >
+            Download PDF
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

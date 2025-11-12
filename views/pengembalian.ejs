@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pengembalian Barang</title>
+    <link rel="stylesheet" href="/css/body.css" />
+    <link rel="stylesheet" href="/css/sidebar.css" />
+    <link rel="stylesheet" href="/css/pengembalian.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="sidebar"><%- include('partials/sidebar') %></div>
+      <div class="main-content">
+        <div class="txt-btn">
+          <h1>Daftar Barang yang Belum Dikembalikan</h1>
+          <button
+            onclick="document.getElementById('returnModal').style.display='block'"
+          >
+            Proses Pengembalian
+          </button>
+        </div>
+
+        <!-- Tabel Pengembalian -->
+        <table>
+          <thead>
+            <tr>
+              <th>ID Peminjaman</th>
+              <th>Nama Peminjam</th>
+              <th>Tanggal Kembali</th>
+              <th>Kondisi</th>
+              <th>Denda</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% peminjamanList.forEach(function(item) { %>
+            <tr>
+              <td><%= item.id_peminjaman %></td>
+              <td><%= item.nama_peminjam %></td>
+              <td><%= item.tanggal_kembali %></td>
+              <td><%= item.kondisi %></td>
+              <td><%= item.denda || 0 %></td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
+
+        <!-- Modal Pengembalian -->
+        <div id="returnModal" class="modal">
+          <div class="modal-content">
+            <span
+              class="close"
+              onclick="document.getElementById('returnModal').style.display='none'"
+              >&times;</span
+            >
+            <h2>Proses Pengembalian</h2>
+            <form action="/pengembalian" method="POST">
+              <label for="id_peminjaman">ID Peminjaman:</label>
+              <select name="id_peminjaman" required>
+                <% peminjamanList.forEach(function(peminjaman) { %>
+                <option value="<%= peminjaman.id_peminjaman %>">
+                  <%= peminjaman.id_peminjaman %> - <%= peminjaman.nama_peminjam
+                  %>
+                </option>
+                <% }); %>
+              </select>
+
+              <label for="tanggal_kembali">Tanggal Kembali:</label>
+              <input type="date" name="tanggal_kembali" required />
+
+              <label for="kondisi">Kondisi Barang:</label>
+              <select name="kondisi" required>
+                <option value="">-- Pilih Kondisi --</option>
+                <option value="baik">Baik</option>
+                <option value="rusak ringan">Rusak Ringan</option>
+                <option value="rusak berat">Rusak Berat</option>
+                <option value="hilang">Hilang</option>
+              </select>
+              <label for="denda">Denda (jika ada):</label>
+              <input type="number" name="denda" />
+
+              <button type="submit" class="btn-simpan">
+                Proses Pengembalian
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Feedback -->
+    <% if (status === 'success') { %>
+    <div id="modalSuccess" class="modal">
+      <div class="popup-alert" style="text-align: center">
+        <h3 style="margin-top: 10px">Pengembalian berhasil diproses!</h3>
+      </div>
+    </div>
+    <% } else if (status === 'error') { %>
+    <div id="modalError" class="modal">
+      <div class="popup-alert" style="text-align: center">
+        <h3 style="margin-top: 10px">Terjadi kesalahan saat pengembalian!</h3>
+      </div>
+    </div>
+    <% } %>
+
+    <script>
+      // Fungsi menutup popup
+      function closeModal(id) {
+        const modal = document.getElementById(id);
+        if (modal) modal.style.display = "none";
+      }
+
+      // Tutup modal jika klik di luar kontennya
+      window.onclick = function (event) {
+        const modalSuccess = document.getElementById("modalSuccess");
+        const modalError = document.getElementById("modalError");
+
+        if (event.target === modalSuccess) closeModal("modalSuccess");
+        if (event.target === modalError) closeModal("modalError");
+      };
+
+      // Tampilkan popup feedback jika ada
+      window.onload = function () {
+        const modalSuccess = document.getElementById("modalSuccess");
+        const modalError = document.getElementById("modalError");
+
+        if (modalSuccess) modalSuccess.style.display = "block";
+        if (modalError) modalError.style.display = "block";
+      };
+    </script>
+  </body>
+</html>

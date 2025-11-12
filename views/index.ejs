@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/index.css" />
+    <link rel="stylesheet" href="/css/sidebar.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="sidebar"><%- include('partials/sidebar') %></div>
+
+      <div class="main-content">
+        <h1>Dashboard</h1>
+
+        <div class="grid">
+          <div class="kondisi-card">
+            <div class="cart-kondisi">
+              <div class="text-kondisi">
+                <h2>Kondisi Barang</h2>
+                <div>
+                  <select>
+                    <option value="minggu">Minggu Ini</option>
+                    <option value="bulan">Bulan Ini</option>
+                  </select>
+                </div>
+              </div>
+              <h1><%= totalBarang %></h1>
+              <h3><%= tanggalHariIni %></h3>
+              <div style="width: 250px; height: 250px; margin: auto">
+                <canvas id="kondisiChart"></canvas>
+              </div>
+            </div>
+            <!-- akhir dari cart-kondisi -->
+
+            <div class="text-card">
+              <% if (peringatanList && peringatanList.length > 0) { %> <%
+              peringatanList.forEach(function(peringatan) { %>
+              <div
+                class="alert"
+                style="background-color: <%= peringatan.warna === 'merah' ? '#EE9696' : '#FFDD57' %>; color: <%= peringatan.warna === 'merah' ? '#fff' : '#000' %>; display: flex; align-items: center;"
+              >
+                <i
+                  class="ri-<%= peringatan.warna === 'merah' ? 'error-warning-line' : 'alert-line' %>"
+                  style="font-size: 1rem; margin-right: 8px"
+                ></i>
+                <h1 style="margin: 0"><%= peringatan.pesan %></h1>
+              </div>
+              <% }); %> <% } else { %>
+              <div
+                class="alert"
+                style="background-color: #d4edda; color: #155724"
+              >
+                <h1>
+                  Tidak ada peminjaman yang mendekati atau melewati batas waktu.
+                </h1>
+              </div>
+              <% } %>
+
+              <div class="main-card">
+                <div class="card">
+                  <div class="card-title">Total Barang</div>
+                  <div class="card-number"><%= totalBarang %></div>
+                  <div class="tanggal">12 Mei 2025</div>
+                </div>
+                <div class="card">
+                  <div class="card-title">Sedang Dipinjam</div>
+                  <div class="card-number"><%= totalDipinjam %></div>
+                  <div class="tanggal">12 Mei 2025</div>
+                </div>
+                <div class="card">
+                  <div class="card-title">Barang Rusak</div>
+                  <div class="card-number"><%= totalRusak %></div>
+                  <div class="tanggal">12 Mei 2025</div>
+                </div>
+              </div>
+            </div>
+            <!-- akhir dari text-card -->
+          </div>
+          <!-- akhir dari kondisi-card -->
+        </div>
+        <!-- akhir dari grid -->
+
+        <div class="stat-riwayat">
+          <!-- Bagian statistik barang dihapus -->
+
+          <div class="riwayat">
+            <h2>Riwayat Aktivitas Terbaru</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Aktivitas</th>
+                  <th>Waktu</th>
+                  <th>Pengguna</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% riwayat.forEach(function(item) { %>
+                <tr>
+                  <td><%= item.aktivitas %></td>
+                  <td><%= item.waktu %></td>
+                  <td><%= item.username %></td>
+                </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      window.dashboardData = [<%= totalBarang %>, <%= totalDipinjam %>, <%= totalRusak %>, <%= totalLaporan %>];
+      window.kondisiLabels = <%- JSON.stringify(kondisiLabels) %>;
+      window.kondisiCounts = <%- JSON.stringify(kondisiCounts) %>;
+    </script>
+    <script src="/js/index.js"></script>
+  </body>
+</html>

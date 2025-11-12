@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Daftar Barang</title>
+    <link rel="stylesheet" href="/css/sidebar.css" />
+    <link rel="stylesheet" href="/css/daftarbarang.css" />
+    <link rel="stylesheet" href="/css/body.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style></style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="sidebar"><%- include('partials/sidebar') %></div>
+
+      <div class="main-content">
+        <h1>Daftar Barang</h1>
+
+        <!-- Modal Tambah Barang -->
+        <div id="modalTambahBarang" class="modal">
+          <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Tambah Barang</h2>
+            <form action="/daftarbarang" method="POST">
+              <label for="nama_barang">Nama Barang:</label>
+              <input type="text" name="nama_barang" required />
+
+              <label for="jumlah">Jumlah:</label>
+              <input type="number" name="jumlah" required />
+
+              <label for="kondisi">Kondisi:</label>
+              <select name="kondisi" required>
+                <option value="Baik">Baik</option>
+                <option value="Rusak Ringan">Rusak Ringan</option>
+                <option value="Rusak Berat">Rusak Berat</option>
+              </select>
+
+              <label for="jadwal_pemeliharaan">Jadwal Pemeliharaan:</label>
+              <input type="date" name="jadwal_pemeliharaan" required />
+
+              <button type="submit" class="btn-simpan">Simpan</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Popup berhasil -->
+        <% if (success) { %>
+        <div id="popupOverlay" class="popup-overlay">
+          <div id="popupSuccess" class="popup-success">
+            Barang berhasil ditambahkan!
+          </div>
+        </div>
+        <% } %> <% if (editSuccess) { %>
+        <div id="popupOverlay" class="popup-overlay">
+          <div id="popupSuccess" class="popup-success">
+            Barang berhasil diperbarui!
+          </div>
+        </div>
+        <% } %> <% if (deleted) { %>
+        <div id="popupOverlay" class="popup-overlay">
+          <div id="popupSuccess" class="popup-success">
+            Barang berhasil dihapus!
+          </div>
+        </div>
+        <% } %>
+
+        <!-- Table Daftar Barang -->
+        <form
+          id="formCheckbox"
+          action="/daftarbarang/hapus-multiple"
+          method="POST"
+        >
+          <div class="atas-tabel">
+            <div class="card">
+              <h3>Total Barang: <%= totalBarang %></h3>
+            </div>
+
+            <% if (role !== 'kepala_sekolah') { %>
+            <div>
+              <button id="btnOpenModal" class="btn-tambah-barang" type="button">
+                + Tambah Barang
+              </button>
+              <button
+                type="submit"
+                class="btn-tambah-barang"
+                style="background-color: #7987ff"
+              >
+                Hapus Terpilih
+              </button>
+            </div>
+            <% } %>
+          </div>
+          <table border="1" cellpadding="10" cellspacing="0">
+            <thead>
+  <tr>
+    <% if (role !== 'kepala_sekolah') { %>
+    <th><input type="checkbox" id="checkAll" /></th>
+    <% } %>
+    <th>Nama Barang</th>
+    <th>Kondisi</th>
+    <th>Jadwal Pemeliharaan</th>
+    <th>Aksi</th>
+    <th>Stok</th>
+  </tr>
+</thead>
+<tbody>
+  <% barangList.forEach(function(barang) { %>
+  <tr>
+    <% if (role !== 'kepala_sekolah') { %>
+    <td>
+      <input
+        type="checkbox"
+        name="id_barang[]"
+        value="<%= barang.id_barang %>"
+      />
+    </td>
+    <% } %>
+    <td><%= barang.nama_barang %></td>
+    <td
+      class="<%= barang.kondisi === 'Baik' ? 'kondisi-baik' : barang.kondisi === 'Rusak Ringan' ? 'kondisi-rusak-ringan' : barang.kondisi === 'Rusak Berat' ? 'kondisi-rusak-berat' : 'kondisi-lainnya' %>"
+    >
+      <%= barang.kondisi %>
+    </td>
+    <td>
+      <%= barang.jadwal_pemeliharaan
+        ? barang.jadwal_pemeliharaan.toISOString().substring(0, 10)
+        : '-' %>
+    </td>
+    <td>
+      <% if (role !== 'kepala_sekolah') { %>
+      <a href="/daftarbarang/edit/<%= barang.id_barang %>" class="btn btn-edit"
+        >Edit</a
+      >
+      <button
+        type="button"
+        class="btn btn-hapus btn-confirm-hapus"
+        data-id="<%= barang.id_barang %>"
+      >
+        <i class="fas fa-trash-alt"></i>
+      </button>
+      <% } else { %>
+      <span>Tidak ada aksi</span>
+      <% } %>
+    </td>
+    <td>
+      <% if (barang.stok_tersedia <= 0) { %>
+      <span style="color: red">Stok Habis</span>
+      <% } else { %> <%= barang.stok_tersedia %> <% } %>
+    </td>
+  </tr>
+  <% }); %>
+</tbody>
+
+          </table>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="modalKonfirmasi" class="modal">
+      <div class="modal-content modal-konfirmasi">
+        <h3>Konfirmasi Penghapusan</h3>
+        <p>Yakin ingin menghapus barang ini?</p>
+        <p style="color: red; font-weight: bold">
+          ⚠️ Jika dihapus, semua data peminjaman dan pengembalian yang terkait
+          juga akan hilang!
+        </p>
+        <div class="konfirmasi-buttons">
+          <button id="btnYa" class="btn-hapus">Ya, Hapus</button>
+          <button id="btnBatal" class="btn-batal">Batal</button>
+        </div>
+      </div>
+    </div>
+
+    <% if (errorDelete) { %>
+    <div id="popupOverlay" class="modal">
+      <div id="popupSuccess" class="popup-alert">
+        Barang tidak dapat dihapus karena masih memiliki riwayat
+        peminjaman/pengembalian.
+        <strong>Jika dihapus, maka data peminjaman akan ikut hilang.</strong>
+      </div>
+    </div>
+    <% } %>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const modal = document.getElementById("modalTambahBarang");
+        const btnOpenModal = document.getElementById("btnOpenModal");
+        const spanClose = modal.querySelector(".close");
+        const popupOverlay = document.getElementById("popupOverlay");
+        const checkAll = document.getElementById("checkAll");
+        const modalKonfirmasi = document.getElementById("modalKonfirmasi");
+        const btnYa = document.getElementById("btnYa");
+        const btnBatal = document.getElementById("btnBatal");
+        let deleteId = null;
+
+        document.querySelectorAll(".btn-confirm-hapus").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            deleteId = btn.dataset.id;
+            modalKonfirmasi.style.display = "flex";
+          });
+        });
+
+        btnYa.addEventListener("click", () => {
+          if (deleteId) {
+            window.location.href = `/daftarbarang/delete/${deleteId}`;
+          }
+        });
+
+        btnBatal.addEventListener("click", () => {
+          modalKonfirmasi.style.display = "none";
+          deleteId = null;
+        });
+
+        // Tutup modal jika klik di luar box
+        modalKonfirmasi.addEventListener("click", (e) => {
+          if (e.target === modalKonfirmasi) {
+            modalKonfirmasi.style.display = "none";
+            deleteId = null;
+          }
+        });
+
+        // Modal hidden saat awal load
+        if (modal) modal.style.display = "none";
+
+        // Buka modal saat tombol klik
+        if (btnOpenModal) {
+          btnOpenModal.addEventListener("click", () => {
+            modal.style.display = "flex"; // flex sesuai CSS modal
+          });
+        }
+
+        // Tutup modal saat klik tombol close (x)
+        if (spanClose) {
+          spanClose.addEventListener("click", () => {
+            modal.style.display = "none";
+          });
+        }
+
+        // Tutup modal saat klik di luar modal-content
+        if (modal) {
+          modal.addEventListener("click", (event) => {
+            if (event.target === modal) {
+              modal.style.display = "none";
+            }
+          });
+        }
+
+        // Checkbox select all
+        if (checkAll) {
+          checkAll.addEventListener("change", () => {
+            const checkboxes = document.querySelectorAll(
+              'input[name="id_barang[]"]'
+            );
+            checkboxes.forEach((chk) => (chk.checked = checkAll.checked));
+          });
+        }
+
+        // Jika popup success muncul, tutup modal dan hilangkan popup setelah 3 detik
+        if (popupOverlay) {
+          // Tutup modal kalau modal masih terbuka
+          if (modal && modal.style.display === "flex") {
+            modal.style.display = "none";
+          }
+
+          setTimeout(() => {
+            if (popupOverlay.parentNode)
+              popupOverlay.parentNode.removeChild(popupOverlay);
+          }, 3000);
+        }
+      });
+    </script>
+  </body>
+</html>

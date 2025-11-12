@@ -1,0 +1,81 @@
+.sidebar {
+  width: 250px;
+  background-color: #fff;
+  padding: 20px;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.sidebar h5 {
+  font-size: 1rem;
+  margin-top: 10px;
+  text-align: center;
+  line-height: 1.4;
+  color: #101010;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.sidebar .nav-link {
+  display: block;
+  padding: 8px 12px;
+  color: #636363;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+  /* smooth animation for all properties */
+}
+
+.nav-link i {
+  margin-right: 10px;
+  color: #636363;
+}
+
+.sidebar .nav-link:hover {
+  background-color: #e0e0e0;
+}
+
+.sidebar .nav-link.active {
+  background-color: rgba(59, 130, 246, 0.3);
+  /* efek biru transparan */
+  color: #fff;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transform: scale(1.03);
+  /* sedikit membesar saat aktif */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  /* bayangan halus */
+}
+
+.sidebar .nav-link.active i {
+  color: #fff;
+}
+
+.sidebar hr {
+  margin: 20px 0;
+}
+
+.sidebar .text-muted {
+  font-size: 0.8rem;
+  color: #fff;
+}
+
+.nama-sekolah {
+  display: flex;
+  width: 100%;
+  gap: 20px;
+}
+
+.nama-sekolah img {
+  height: 60px;
+  width: auto;
+}

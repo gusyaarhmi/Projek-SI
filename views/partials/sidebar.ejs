@@ -1,0 +1,104 @@
+<aside
+  class="sidebar bg-light border-end"
+  style="width: 250px; min-height: 100vh; position: fixed"
+>
+  <div class="p-4">
+    <div class="nama-sekolah text-center">
+      <img src="/images/logo.png" alt="Logo" />
+      <h5 class="mt-2">SMK KESEHATAN<br />HIDAYAH MEDIKA</h5>
+    </div>
+
+    <ul class="nav flex-column">
+      <!-- Dashboard -->
+      <li class="nav-item">
+        <a class="nav-link <%= currentPath === '/' ? 'active' : '' %>" href="/">
+          <i class="ri-dashboard-fill me-2"></i>Dashboard
+        </a>
+      </li>
+
+      <% if (user.role === 'admin') { %>
+      <li class="nav-item">
+        <div class="collapse" id="manajemenBarang">
+          <ul class="nav flex-column ms-3">
+            <li class="nav-item">
+              <a
+                class="nav-link <%= currentPath.startsWith('/daftarbarang') ? 'active' : '' %>"
+                href="/daftarbarang"
+              >
+                <i class="ri-box-3-fill me-2"></i>Manajemen Barang
+              </a>
+            </li>
+          </ul>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a
+          class="nav-link <%= currentPath.startsWith('/pengembalian') ? 'active' : '' %>"
+          href="/pengembalian"
+        >
+          <i class="ri-upload-2-fill me-2"></i>Pengembalian
+        </a>
+      </li>
+      <li class="nav-item">
+        <a
+          class="nav-link <%= currentPath.startsWith('/daftarpeminjam') ? 'active' : '' %>"
+          href="/daftarpeminjam"
+        >
+          <i class="ri-contacts-book-fill me-2"></i>Daftar Peminjaman
+        </a>
+      </li>
+
+      <% } else if (user.role === 'kepala_sekolah') { %>
+      <!-- Kepala Sekolah Menu -->
+      <li class="nav-item">
+        <a
+          class="nav-link <%= currentPath.startsWith('/daftarbarang') ? 'active' : '' %>"
+          href="/daftarbarang"
+        >
+          <i class="ri-archive-2-fill me-2"></i>Lihat Daftar Barang
+        </a>
+      </li>
+
+      <% } %>
+
+      <!-- Menu bersama -->
+      <li class="nav-item">
+        <a
+          class="nav-link <%= currentPath.startsWith('/laporan') ? 'active' : '' %>"
+          href="/laporan"
+        >
+          <i class="ri-bar-chart-box-fill me-2"></i>Laporan
+        </a>
+      </li>
+    </ul>
+
+    <hr />
+
+    <h6 class="text-muted px-3">Lainnya</h6>
+    <ul class="nav flex-column mb-3">
+      <% if (user.role === 'admin') { %>
+      <li class="nav-item">
+        <a
+          class="nav-link <%= currentPath.startsWith('/backup') ? 'active' : '' %>"
+          href="/backup"
+        >
+          <i class="ri-database-2-fill me-2"></i>Backup
+        </a>
+      </li>
+      <% } %>
+      <li class="nav-item">
+        <a
+          class="nav-link <%= currentPath.startsWith('/pengaturan') ? 'active' : '' %>"
+          href="/pengaturan"
+        >
+          <i class="ri-settings-4-fill me-2"></i>Pengaturan Akun
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-danger" href="/logout">
+          <i class="ri-logout-box-r-fill me-2"></i>Logout
+        </a>
+      </li>
+    </ul>
+  </div>
+</aside>

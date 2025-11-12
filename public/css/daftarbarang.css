@@ -1,0 +1,377 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.wrapper {
+  display: flex;
+  transition: margin-left 0.3s ease;
+}
+
+/* Tombol hamburger */
+.hamburger-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+
+/* Sidebar disembunyikan (tertarik kelas 'hidden') */
+.sidebar.hidden {
+  transform: translateX(-250px);
+  /* Geser keluar untuk menyembunyikan sidebar */
+}
+
+.sidebar i {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* Konten utama */
+.main-content {
+  flex-grow: 1;
+  padding: 20px;
+  transition: margin-left 0.3s ease;
+  background-color: #F2F6FF;
+  border-top-left-radius: 20px;
+}
+
+.main-content.sidebar-hidden {
+  margin-left: 0;
+  /* Geser konten ke kiri saat sidebar disembunyikan */
+}
+
+/* Tabel */
+table {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: white;
+  border: none;
+  margin: 0
+}
+
+table thead {
+  color: black;
+}
+
+table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  border: none;
+}
+
+table td {
+  padding: 0.9rem 1rem;
+  font-size: 0.6rem;
+  border: none;
+}
+
+table tbody tr:hover {
+  background-color: #f0f7ff;
+  transition: background-color 0.2s ease;
+}
+
+table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.kondisi-baik {
+  color: #27ae60;
+  font-weight: 500;
+}
+
+.kondisi-rusak-ringan {
+  color: #f39c12;
+  font-weight: 500;
+}
+
+.kondisi-rusak-berat {
+  color: #e74c3c;
+  font-weight: 500;
+}
+
+.card {
+  border-radius: 10px;
+  width: 400px;
+  font-size: 0.6rem;
+  padding: 20px;
+}
+
+.btn-tambah-barang {
+  display: inline-block;
+  background-color: #3498db;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-bottom: 20px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-tambah-barang:hover {
+  background-color: #2980b9;
+}
+
+.atas-tabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.atas-tabel button {
+  border: none;
+  font-size: 0.6rem;
+}
+
+.btn-tambah-barang {
+  display: inline-block;
+  background-color: #3498db;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.btn-tambah-barang:hover {
+  background-color: #2980b9;
+}
+
+.card h3 {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.6rem;
+}
+
+/* --- Modal Styling (REVISED) --- */
+.modal {
+  display: none;
+  /* Show it with JS */
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  /* overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: #fff;
+  /* white background */
+  border-radius: 16px;
+  padding: 24px;
+  width: 90%;
+  max-width: 380px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  color: #101010;
+  position: relative;
+  text-align: left;
+  font-size: 0.6rem;
+}
+
+.modal-content h2 {
+  font-size: 1rem;
+  margin-bottom: 16px;
+  color: #165BAA;
+  text-align: center;
+}
+
+.modal-content label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.6rem;
+  color: #101010;
+}
+
+.modal-content input,
+.modal-content select {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 0.6rem;
+  border: 1px solid #7987FF;
+  border-radius: 100px;
+  margin-bottom: 12px;
+  transition: all 0.2s ease;
+}
+
+.modal-content input:focus,
+.modal-content select:focus {
+  outline: none;
+  box-shadow: 0 0 0 1.5px #165BAA;
+  background-color: #fff;
+}
+
+.btn-simpan {
+  width: 100%;
+  padding: 10px;
+  background-color: #7987FF;
+  border: none;
+  border-radius: 100px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-simpan:hover {
+  background-color: #0e4c8c;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  font-size: 16px;
+  color: #333;
+  cursor: pointer;
+}
+
+/* Background overlay abu-abu transparan fullscreen */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1000;
+  pointer-events: none;
+  /* biar overlay gak ganggu klik di halaman */
+}
+
+.popup-success {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ffffff;
+  color: #333;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.6rem;
+  font-weight: 500;
+  pointer-events: auto;
+  animation: fadeout 3s forwards;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+.popup-alert {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ffffff;
+  color: #333;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.6rem;
+  font-weight: 500;
+  pointer-events: auto;
+  animation: fadeout 3s forwards;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 400px;
+}
+
+
+@keyframes fadeout {
+  0% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    display: none;
+  }
+}
+
+
+.modal-konfirmasi {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+}
+
+.konfirmasi-buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn {
+  background-color: transparent;
+}
+
+.btn-hapus {
+  color: #7987FF;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.btn-batal {
+  background-color: #7f8c8d;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+#modalKonfirmasi {
+  display: none;
+  /* Modal konfirmasi tersembunyi saat awal */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+#modalKonfirmasi .modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.modal-konfirmasi p:nth-of-type(2) {
+  margin-top: 10px;
+  color: #e74c3c;
+  font-weight: bold;
+}
